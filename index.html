@@ -47,16 +47,103 @@
     @keyframes ccsFlick{0%,100%{transform:scale(1) rotate(-2deg)}50%{transform:scale(1.12,.92) rotate(2deg)}}
     @keyframes ccsSpin{to{transform:rotate(360deg)}}
 
-    /* ===== INTRO VIDEO (YouTube iframe - Autoplay without tap) ===== */
+    /* =====================================================
+       3D BAKERY SPLASH (naya) - CSS 3D 3-tier cake
+       ===================================================== */
     #ccIntro{
-      position:fixed;inset:0;z-index:99999;background:#000;overflow:hidden;
-      transition:opacity .6s ease,visibility .6s ease}
-    #ccIntro.hide{opacity:0;visibility:hidden}
-    .ccv-frame{
-      position:absolute;top:50%;left:50%;
-      width:max(100vw,177.78vh);height:max(56.25vw,100vh);
-      transform:translate(-50%,-50%);border:0;pointer-events:none}
-    .ccv-block{position:absolute;inset:0;z-index:2;background:transparent}
+      position:fixed;inset:0;z-index:99999;overflow:hidden;
+      display:flex;flex-direction:column;align-items:center;justify-content:center;
+      padding:env(safe-area-inset-top) 20px env(safe-area-inset-bottom);
+      font-family:'Poppins',system-ui,sans-serif;color:#fff;
+      background:
+        radial-gradient(ellipse 85% 55% at 50% 36%,#7a2140 0%,#47142a 45%,#1d0711 100%);
+      transition:opacity .7s ease,visibility .7s ease,transform .7s ease}
+    #ccIntro.hide{opacity:0;visibility:hidden;transform:scale(1.07)}
+
+    .sp-rays{position:absolute;left:50%;top:36%;width:150vmax;height:150vmax;margin:-75vmax 0 0 -75vmax;pointer-events:none;
+      background:repeating-conic-gradient(rgba(241,217,138,.14) 0 5deg,transparent 5deg 15deg);
+      -webkit-mask-image:radial-gradient(circle closest-side,#000,transparent);
+      mask-image:radial-gradient(circle closest-side,#000,transparent);
+      animation:spRays 70s linear infinite}
+    @keyframes spRays{to{transform:rotate(360deg)}}
+
+    .sp-skip{position:absolute;top:calc(14px + env(safe-area-inset-top));right:14px;z-index:6;border:1px solid rgba(241,217,138,.5);
+      background:rgba(0,0,0,.25);color:#f1d98a;font:600 12px 'Poppins',system-ui,sans-serif;padding:7px 14px;border-radius:30px;cursor:pointer;
+      -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+    .sp-skip:active{transform:scale(.94)}
+
+    .sp-fall{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+    .sp-sprk{position:absolute;top:-24px;width:5px;height:11px;border-radius:2px;opacity:.9;
+      animation:spFall linear infinite}
+    @keyframes spFall{
+      0%{transform:translate3d(0,-30px,0) rotate(0)}
+      100%{transform:translate3d(var(--dx,20px),110vh,0) rotate(var(--rot,540deg))}}
+    .sp-tw{position:absolute;width:12px;height:12px;pointer-events:none;z-index:1;opacity:0;
+      background:#fff2a8;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);
+      animation:spTw 2.4s ease-in-out infinite}
+    @keyframes spTw{0%,100%{opacity:0;transform:scale(.2) rotate(0)}50%{opacity:1;transform:scale(1) rotate(45deg)}}
+
+    .sp-stage{position:relative;z-index:2;width:300px;height:262px;perspective:900px;perspective-origin:50% 22%;
+      animation:spStage 1s cubic-bezier(.2,1.2,.4,1) both}
+    @keyframes spStage{from{transform:scale(.6) translateY(30px)}to{transform:none}}
+    .sp-shadow{position:absolute;left:50%;top:196px;width:290px;height:54px;margin-left:-145px;border-radius:50%;
+      background:radial-gradient(ellipse,rgba(0,0,0,.6),transparent 70%);filter:blur(6px)}
+    .sp-tilt{position:absolute;left:50%;top:58px;width:0;height:0;transform-style:preserve-3d;transform:rotateX(-19deg)}
+    .sp-spin{position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d;animation:spRot 9s linear infinite}
+    @keyframes spRot{to{transform:rotateY(360deg)}}
+
+    .sp-plate{position:absolute;left:-126px;top:14px;width:252px;height:252px;border-radius:50%;
+      transform:rotateX(90deg);
+      background:radial-gradient(circle,#fff 0 46%,#e9e9ee 47%,#fafafa 60%,#cfcfd6 100%);
+      border:5px solid #c9a24b;box-sizing:border-box;box-shadow:0 0 0 3px #4a3610}
+    .sp-plate::after{content:"";position:absolute;inset:7%;border-radius:50%;border:2px dashed rgba(201,162,75,.9)}
+
+    .sp-tier{position:absolute;left:0;width:0;transform-style:preserve-3d;
+      animation:spDrop .95s cubic-bezier(.3,1.45,.5,1) both}
+    @keyframes spDrop{from{transform:translateY(-520px)}to{transform:translateY(0)}}
+    .sp-strip{position:absolute;left:0;top:0;height:100%;
+      background:
+        linear-gradient(90deg,rgba(0,0,0,.28),rgba(255,255,255,.1) 50%,rgba(0,0,0,.28)),
+        linear-gradient(var(--b),var(--b)) 0 70%/100% 13% no-repeat,
+        var(--c)}
+    .sp-top{position:absolute;border-radius:50%;transform:rotateX(90deg)}
+    .sp-pearl{position:absolute;left:-4px;top:-5px;width:9px;height:9px;border-radius:50%;
+      background:radial-gradient(circle at 35% 30%,#fff,#f1d98a 55%,#a77c25)}
+    .sp-cherry{position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d;
+      animation:spCherry 1.6s ease-in-out infinite 1.4s}
+    @keyframes spCherry{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+    .sp-ball{position:absolute;left:-12px;top:-24px;width:24px;height:24px;border-radius:50%;
+      background:radial-gradient(circle at 35% 30%,#ff9aa0,#d10012 55%,#6d000a)}
+    .sp-stem{position:absolute;left:-1px;top:-40px;width:2px;height:18px;background:#2f7a2f;border-radius:2px}
+
+    .sp-f{position:absolute;font-size:30px;line-height:1;z-index:3;pointer-events:none;
+      filter:drop-shadow(0 6px 6px rgba(0,0,0,.45));animation:spFloat 4s ease-in-out infinite}
+    .sp-f.f1{left:2px;top:30px}
+    .sp-f.f2{right:0;top:12px;animation-delay:-1.2s;font-size:34px}
+    .sp-f.f3{left:-6px;top:150px;animation-delay:-2.2s;font-size:26px}
+    .sp-f.f4{right:-4px;top:140px;animation-delay:-.6s}
+    .sp-f.f5{left:50px;top:-10px;animation-delay:-3s;font-size:24px}
+    .sp-f.f6{right:52px;top:-6px;animation-delay:-1.8s;font-size:22px}
+    @keyframes spFloat{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-12px) rotate(8deg)}}
+
+    .sp-brand{position:relative;z-index:3;text-align:center;margin-top:8px}
+    .sp-logo{display:block;width:62px;height:62px;margin:0 auto 6px;object-fit:contain;border-radius:50%;background:#fff;padding:4px;box-sizing:border-box;
+      border:2px solid #c9a24b;box-shadow:0 8px 20px rgba(0,0,0,.4);animation:spRise .7s .5s both}
+    .sp-title{margin:0;font-family:'Pacifico',cursive;font-weight:400;font-size:clamp(40px,12vw,56px);line-height:1.15;
+      background:linear-gradient(100deg,#b8892b 0%,#fff2a8 25%,#d4af37 50%,#fff2a8 75%,#b8892b 100%);background-size:250% 100%;
+      -webkit-background-clip:text;background-clip:text;color:transparent;
+      filter:drop-shadow(0 4px 10px rgba(0,0,0,.55));
+      animation:spShine 2.8s linear infinite,spRise .8s .7s both}
+    @keyframes spShine{to{background-position:-250% 0}}
+    .sp-sub{margin:4px 0 0;font-size:13px;font-weight:500;color:#f5dfe5;letter-spacing:.04em;animation:spRise .8s .95s both}
+    @keyframes spRise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+    .sp-load{position:relative;z-index:3;width:min(230px,70vw);margin-top:22px;text-align:center;animation:spRise .8s 1.1s both}
+    .sp-bar{height:7px;border-radius:7px;background:rgba(255,255,255,.14);overflow:hidden;box-shadow:inset 0 1px 3px rgba(0,0,0,.4)}
+    .sp-bar span{display:block;height:100%;width:0;border-radius:7px;background:linear-gradient(90deg,#e30613,#ff6b6b,#f1d98a);
+      animation:spBar 4200ms cubic-bezier(.4,.1,.3,1) forwards}
+    @keyframes spBar{to{width:100%}}
+    .sp-load p{margin:8px 0 0;font-size:12px;color:#e9c9d2}
 
     /* ===== SNOW (sirf header me) ===== */
     #ccSnow{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:5}
@@ -255,16 +342,86 @@
     .ci-btn:active{transform:scale(.95)}
     .ci-x{position:absolute;top:6px;right:6px;width:26px;height:26px;border:0;border-radius:50%;background:#f3f1ef;color:#555;cursor:pointer;font-size:12px;display:grid;place-items:center}
 
+    /* =====================================================
+       WHATSAPP CHAT WIDGET (side se slide hota hai)
+       ===================================================== */
+    .cw-fab{position:fixed;left:12px;bottom:calc(98px + env(safe-area-inset-bottom));z-index:9400;width:58px;height:58px;border-radius:50%;border:0;cursor:pointer;
+      display:grid;place-items:center;color:#fff;font-size:32px;-webkit-tap-highlight-color:transparent;
+      background:linear-gradient(145deg,#3df08a,#0fa44a 55%,#128c7e);
+      box-shadow:0 10px 22px rgba(18,140,126,.5),inset 0 2px 0 rgba(255,255,255,.35);
+      transform:translateX(-140%);transition:transform .8s cubic-bezier(.2,1.3,.4,1)}
+    .cw-fab.show{transform:none}
+    .cw-fab:active{transform:scale(.93)}
+    .cw-fab::before,.cw-fab::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid rgba(37,211,102,.55);animation:cwRing 2.4s ease-out infinite;pointer-events:none}
+    .cw-fab::after{animation-delay:1.2s}
+    @keyframes cwRing{0%{transform:scale(1);opacity:.9}100%{transform:scale(1.7);opacity:0}}
+    .cw-fab i{animation:cwWiggle 5s ease-in-out infinite}
+    @keyframes cwWiggle{0%,86%,100%{transform:rotate(0)}89%{transform:rotate(-14deg)}92%{transform:rotate(12deg)}95%{transform:rotate(-8deg)}98%{transform:rotate(4deg)}}
+    .cw-badge{position:absolute;top:-3px;right:-3px;min-width:20px;height:20px;border-radius:10px;background:#e30613;color:#fff;font:800 11px/20px 'Poppins',system-ui,sans-serif;
+      text-align:center;border:2px solid #fff;box-sizing:border-box;animation:ccNumPop 1.8s ease-in-out infinite}
+    .cw-fab.opened .cw-badge{display:none}
+
+    .cw-tease{position:fixed;left:78px;bottom:calc(108px + env(safe-area-inset-bottom));z-index:9400;max-width:calc(100vw - 100px);
+      padding:9px 13px;border-radius:4px 16px 16px 16px;background:#fff;color:#1a1a1a;
+      font:500 12.5px/1.35 'Poppins',system-ui,sans-serif;box-shadow:0 8px 22px rgba(0,0,0,.25);cursor:pointer;
+      opacity:0;visibility:hidden;transform:translateX(-18px) scale(.7);transform-origin:0 50%;
+      transition:opacity .35s,transform .45s cubic-bezier(.2,1.4,.4,1),visibility .35s}
+    .cw-tease.show{opacity:1;visibility:visible;transform:none}
+    .cw-tease::before{content:"";position:absolute;left:-7px;top:0;border:7px solid transparent;border-top-color:#fff;border-right-color:#fff}
+    .cw-dots{display:inline-flex;gap:4px;align-items:center;height:16px}
+    .cw-dots i{width:7px;height:7px;border-radius:50%;background:#9aa5ad;animation:cwDot 1.1s ease-in-out infinite}
+    .cw-dots i:nth-child(2){animation-delay:.18s}
+    .cw-dots i:nth-child(3){animation-delay:.36s}
+    @keyframes cwDot{0%,60%,100%{transform:translateY(0);opacity:.5}30%{transform:translateY(-5px);opacity:1}}
+
+    .cw-panel{position:fixed;left:12px;bottom:calc(166px + env(safe-area-inset-bottom));z-index:9450;width:min(316px,calc(100vw - 24px));
+      border-radius:18px;overflow:hidden;background:#ece5dd;font-family:'Poppins',system-ui,sans-serif;
+      box-shadow:0 22px 50px rgba(0,0,0,.42);
+      opacity:0;visibility:hidden;transform:translate(-14px,24px) scale(.4);transform-origin:0 100%;
+      transition:opacity .3s,transform .45s cubic-bezier(.2,1.25,.4,1),visibility .3s}
+    .cw-panel.open{opacity:1;visibility:visible;transform:none}
+    .cw-head{display:flex;align-items:center;gap:10px;padding:11px 12px;background:linear-gradient(135deg,#0b7a6e,#075e54);color:#fff}
+    .cw-av{position:relative;flex:none;width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:20px;overflow:visible}
+    .cw-av img{width:100%;height:100%;border-radius:50%;object-fit:contain;padding:3px;box-sizing:border-box}
+    .cw-av::after{content:"";position:absolute;right:0;bottom:0;width:11px;height:11px;border-radius:50%;background:#25d366;border:2px solid #075e54}
+    .cw-who{flex:1;min-width:0}
+    .cw-who b{display:block;font-size:14px;font-weight:700;line-height:1.2}
+    .cw-who small{font-size:11px;opacity:.85}
+    .cw-x{flex:none;width:28px;height:28px;border:0;border-radius:50%;background:rgba(255,255,255,.15);color:#fff;cursor:pointer;font-size:13px;display:grid;place-items:center}
+    .cw-body{min-height:168px;max-height:min(46vh,300px);overflow-y:auto;padding:14px 12px 6px;
+      background-color:#ece5dd;
+      background-image:radial-gradient(rgba(0,0,0,.045) 1.2px,transparent 1.4px);background-size:14px 14px}
+    .cw-msg{position:relative;max-width:88%;margin:0 0 8px;padding:8px 11px 16px;border-radius:2px 12px 12px 12px;background:#fff;color:#1a1a1a;
+      font-size:13px;line-height:1.4;box-shadow:0 1px 1.5px rgba(0,0,0,.18);animation:cwPop .4s cubic-bezier(.2,1.4,.4,1) both;transform-origin:0 0}
+    .cw-msg time{position:absolute;right:9px;bottom:3px;font-size:9.5px;color:#8a949a}
+    .cw-typing{display:inline-block;padding:10px 13px;border-radius:2px 12px 12px 12px;background:#fff;margin:0 0 8px;box-shadow:0 1px 1.5px rgba(0,0,0,.18);animation:cwPop .3s both;transform-origin:0 0}
+    @keyframes cwPop{from{opacity:0;transform:scale(.6) translateY(8px)}to{opacity:1;transform:none}}
+    .cw-chips{display:flex;flex-wrap:wrap;gap:7px;padding:2px 12px 12px;background:#ece5dd}
+    .cw-chips button{border:1.5px solid #25d366;background:#fff;color:#0b7a4a;font:600 12px 'Poppins',system-ui,sans-serif;padding:7px 12px;border-radius:30px;cursor:pointer;
+      opacity:0;transform:translateY(8px);animation:cwChip .4s cubic-bezier(.2,1.4,.4,1) forwards}
+    .cw-chips button:active{background:#e7fbef;transform:scale(.95)}
+    @keyframes cwChip{to{opacity:1;transform:none}}
+    .cw-go{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;border:0;cursor:pointer;padding:13px;
+      background:linear-gradient(135deg,#25d366,#128c7e);color:#fff;font:700 14px 'Poppins',system-ui,sans-serif}
+    .cw-go i{font-size:20px}
+    .cw-go:active{filter:brightness(.92)}
+
     @media (prefers-reduced-motion:reduce){
       #ccOffline *{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important}
       .cl-cart,.cl-cart svg,.cl-wh,.cl-it,.cl-bagsvg,.cl-lid,.cl-n,
       .cs-svg,.cs-cherry,.cs-sp,
-      .pn-plate,.pn-p,.pn-bub,.od-bill,.od-sig,.od-p,.pp-plate,.pp-i span,.pp-think,.pp-btn i{animation:none!important}
+      .pn-plate,.pn-p,.pn-bub,.od-bill,.od-sig,.od-p,.pp-plate,.pp-i span,.pp-think,.pp-btn i,
+      .sp-rays,.sp-spin,.sp-sprk,.sp-tw,.sp-f,.sp-cherry,.sp-title,.cw-fab::before,.cw-fab::after,.cw-fab i,.cw-badge{animation:none!important}
       .cl-cart,.cl-it{opacity:1}
       .pn-bub{opacity:1}
       .od-bill{transform:translate(-50%,-12px)}
       .od-sig{stroke-dashoffset:0}
+      .sp-spin{transform:rotateY(28deg)}
+      .sp-sprk,.sp-tw{display:none}
       #ccSnow{display:none}
+    }
+    @media (max-height:640px){
+      .sp-stage{transform:scale(.8);margin:-24px 0}
     }
   </style>
 
@@ -300,15 +457,35 @@
   </svg>
 </template>
 
-<!-- ================= INTRO VIDEO (YouTube, 10 sec, Autoplay bina tap ke) ================= -->
-<section id="ccIntro" aria-label="City Choice intro video">
-  <iframe id="ccIntroFrame" class="ccv-frame"
-    src="https://www.youtube.com/embed/IiWe7qftETs?autoplay=1&mute=1&controls=0&disablekb=1&fs=0&modestbranding=1&rel=0&playsinline=1&iv_load_policy=3&showinfo=0&enablejsapi=1"
-    title="City Choice intro"
-    allow="autoplay; encrypted-media; picture-in-picture"
-    referrerpolicy="strict-origin-when-cross-origin"
-    tabindex="-1"></iframe>
-  <div class="ccv-block"></div>
+<!-- ================= 3D BAKERY SPLASH ================= -->
+<section id="ccIntro" aria-label="City Choice Bakery">
+  <div class="sp-rays" aria-hidden="true"></div>
+  <div class="sp-fall" id="spFall" aria-hidden="true"></div>
+  <button class="sp-skip" id="ccSkip" type="button">Skip</button>
+
+  <div class="sp-stage" aria-hidden="true">
+    <span class="sp-f f1">🥐</span>
+    <span class="sp-f f2">🎂</span>
+    <span class="sp-f f3">🍪</span>
+    <span class="sp-f f4">🧁</span>
+    <span class="sp-f f5">🍞</span>
+    <span class="sp-f f6">🍩</span>
+    <div class="sp-shadow"></div>
+    <div class="sp-tilt">
+      <div class="sp-spin" id="spSpin"></div>
+    </div>
+  </div>
+
+  <div class="sp-brand">
+    <img class="sp-logo" src="logocity.png" alt="" onerror="this.style.display='none'">
+    <h1 class="sp-title">City Choice</h1>
+    <p class="sp-sub">Bakery, Sweets &amp; Fine Dining</p>
+  </div>
+
+  <div class="sp-load">
+    <div class="sp-bar"><span id="spBar"></span></div>
+    <p>Taaza bake ho raha hai…</p>
+  </div>
 </section>
 
 <!-- ================= NO INTERNET SCREEN ================= -->
@@ -356,7 +533,7 @@
 
   <div class="swiggy-header-wrapper" id="mainHeader">
 
-    <!-- SNOWFALL (sirf header me) -->
+    <!-- REAL SNOWFALL (sirf header me) -->
     <canvas id="ccSnow" aria-hidden="true"></canvas>
 
     <div class="header-top">
@@ -609,6 +786,25 @@
     </button>
   </div>
 
+  <!-- ================= WHATSAPP CHAT WIDGET (left side) ================= -->
+  <div class="cw-tease" id="cwTease" role="button" tabindex="0" aria-label="Open WhatsApp chat"></div>
+
+  <div class="cw-panel" id="cwPanel" role="dialog" aria-label="WhatsApp chat with City Choice Bakers">
+    <div class="cw-head">
+      <div class="cw-av"><img src="logocity.png" alt="" onerror="this.replaceWith(document.createTextNode('🎂'))"></div>
+      <div class="cw-who"><b>City Choice Bakers</b><small>online • aam taur par foran jawab</small></div>
+      <button class="cw-x" id="cwClose" type="button" aria-label="Close chat"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="cw-body" id="cwBody"></div>
+    <div class="cw-chips" id="cwChips"></div>
+    <button class="cw-go" id="cwGo" type="button"><i class="fa-brands fa-whatsapp"></i> WhatsApp par chat karein</button>
+  </div>
+
+  <button class="cw-fab" id="cwFab" type="button" aria-label="Chat with us on WhatsApp">
+    <i class="fa-brands fa-whatsapp"></i>
+    <span class="cw-badge">1</span>
+  </button>
+
   <div class="menu-book" id="menuBook">
     <div class="menu-top"><h2>Menu Book</h2><i class="fa-solid fa-xmark" onclick="closeMenuBook()"></i></div>
 
@@ -703,9 +899,12 @@
 </div>
 
 <script>
-  /* ================= INTRO VIDEO + OFFLINE ================= */
-  const CCS_INTRO_TIME = 10000;      // video kitni der chale (ms) = 10 sec
+  /* ================= SETTINGS ================= */
+  const CCS_INTRO_TIME = 4200;       // splash kitni der chale (ms)
   const CCS_SHOW_EVERY_TIME = false; // true = har baar dikhe, false = session mein ek baar
+
+  // >>> APNA WHATSAPP NUMBER YAHAN LIKHEIN (country code ke saath, + ya space ke baghair). Misal: "919876543210"
+  const CCS_WA_NUMBER = "91XXXXXXXXXX";
 
   (function(){
     const tpl = document.getElementById("ccsLogoTpl");
@@ -769,7 +968,7 @@
 
   setInterval(()=>{ if(ccsOff && ccsOff.classList.contains("show")) ccsRecover(); }, 5000);
 
-  /* ---- Intro video: Bina tap ke khud autoplay hoga aur 10 sec baad home page aayega ---- */
+  /* ================= 3D BAKERY SPLASH ================= */
   (function(){
     const intro = document.getElementById("ccIntro");
     if(!intro) return;
@@ -783,78 +982,123 @@
     ccsSplashActive = true;
     document.body.style.overflow = "hidden";
 
-    let player = null, finished = false, started = false, endTimer = null, fallbackTimer = null;
+    /* ---- 3-tier cake: CSS 3D (cylinder = bohot si patli strips) ---- */
+    (function buildCake(){
+      const spin = document.getElementById("spSpin");
+      if(!spin) return;
+
+      const plate = document.createElement("div");
+      plate.className = "sp-plate";
+      spin.appendChild(plate);
+
+      // y = tier ka top, h = height, r = radius
+      const tiers = [
+        {y:86, h:54, r:96, c:"#6b3418", t:"#8a4a26", b:"#fff3d6", pearls:22, d:.10},
+        {y:40, h:46, r:68, c:"#ff8fa6", t:"#ffc0cd", b:"#fff3d6", pearls:16, d:.45},
+        {y:0,  h:40, r:44, c:"#f7e4b8", t:"#fff7de", b:"#e30613", pearls:12, d:.80}
+      ];
+
+      tiers.forEach((T, idx)=>{
+        const el = document.createElement("div");
+        el.className = "sp-tier";
+        el.style.cssText = "top:"+T.y+"px;height:"+T.h+"px;--c:"+T.c+";--b:"+T.b+";animation-delay:"+T.d+"s";
+
+        const N = 40;
+        const w = 2 * T.r * Math.tan(Math.PI / N) + 1.2;
+        for(let i = 0; i < N; i++){
+          const s = document.createElement("i");
+          s.className = "sp-strip";
+          s.style.width = w + "px";
+          s.style.marginLeft = (-w / 2) + "px";
+          s.style.transform = "rotateY(" + (i * 360 / N) + "deg) translateZ(" + T.r + "px)";
+          el.appendChild(s);
+        }
+
+        const top = document.createElement("i");
+        top.className = "sp-top";
+        top.style.cssText = "width:"+(T.r*2)+"px;height:"+(T.r*2)+"px;left:"+(-T.r)+"px;top:"+(-T.r)+"px;"
+          + "background:radial-gradient(circle,"+T.t+" 0 62%,"+T.c+" 100%)";
+        el.appendChild(top);
+
+        for(let i = 0; i < T.pearls; i++){
+          const p = document.createElement("i");
+          p.className = "sp-pearl";
+          p.style.transform = "rotateY(" + (i * 360 / T.pearls) + "deg) translateZ(" + (T.r - 2) + "px)";
+          el.appendChild(p);
+        }
+
+        if(idx === 2){
+          const ch = document.createElement("div");
+          ch.className = "sp-cherry";
+          ch.innerHTML =
+            '<i class="sp-stem"></i>' +
+            '<i class="sp-ball"></i>' +
+            '<i class="sp-ball" style="transform:rotateY(90deg)"></i>' +
+            '<i class="sp-ball" style="transform:rotateY(45deg)"></i>' +
+            '<i class="sp-ball" style="transform:rotateY(135deg)"></i>';
+          el.appendChild(ch);
+        }
+        spin.appendChild(el);
+      });
+    })();
+
+    /* ---- sprinkles + twinkle ---- */
+    (function(){
+      const box = document.getElementById("spFall");
+      if(!box) return;
+      const cols = ["#ff5a7a","#f1d98a","#ffffff","#7ad7c1","#ffb36b","#c79bff"];
+      for(let i = 0; i < 28; i++){
+        const s = document.createElement("span");
+        s.className = "sp-sprk";
+        s.style.left = (Math.random()*100) + "%";
+        s.style.background = cols[i % cols.length];
+        s.style.animationDuration = (3.2 + Math.random()*3) + "s";
+        s.style.animationDelay = (-Math.random()*6) + "s";
+        s.style.setProperty("--dx", (Math.random()*80-40) + "px");
+        s.style.setProperty("--rot", (360 + Math.random()*720) + "deg");
+        box.appendChild(s);
+      }
+      for(let i = 0; i < 12; i++){
+        const t = document.createElement("span");
+        t.className = "sp-tw";
+        t.style.left = (6 + Math.random()*88) + "%";
+        t.style.top = (6 + Math.random()*60) + "%";
+        t.style.animationDelay = (Math.random()*2.4) + "s";
+        t.style.transform = "scale(" + (.6 + Math.random()*.8) + ")";
+        box.appendChild(t);
+      }
+    })();
+
+    const bar = document.getElementById("spBar");
+    if(bar) bar.style.animationDuration = CCS_INTRO_TIME + "ms";
+
+    let finished = false, endTimer = null;
 
     async function finishIntro(){
       if(finished) return;
       finished = true;
       clearTimeout(endTimer);
-      clearTimeout(fallbackTimer);
-      try{ player && player.stopVideo && player.stopVideo(); }catch(e){}
       intro.classList.add("hide");
       ccsSplashActive = false;
       const online = await ccsReallyOnline();
       if(!online || ccsLibMissing()) ccsShowOffline();
       else document.body.style.overflow = "";
       try{ sessionStorage.setItem("ccSplashSeen","1"); }catch(e){}
-      setTimeout(()=>{ try{ player && player.destroy && player.destroy(); }catch(e){} intro.remove(); }, 700);
+      setTimeout(()=>{ intro.remove(); }, 750);
     }
 
-    function onPlaying(){
-      if(started) return;
-      started = true;
-      clearTimeout(fallbackTimer);
-      // Video play hone ke exact 10 second baad home page khulega
-      endTimer = setTimeout(finishIntro, CCS_INTRO_TIME);
-    }
-
-    // Agar user screen par kahin bhi touch/click kare to sound automatically unmute ho jaye
-    function tryUnmute(){
-      if(player && player.unMute){
-        try{ player.unMute(); player.setVolume(100); }catch(e){}
-      }
-      window.removeEventListener("touchstart", tryUnmute);
-      window.removeEventListener("click", tryUnmute);
-    }
-    window.addEventListener("touchstart", tryUnmute, {passive:true});
-    window.addEventListener("click", tryUnmute);
-
-    window.onYouTubeIframeAPIReady = function(){
-      try{
-        player = new YT.Player("ccIntroFrame", {
-          events: {
-            onReady: function(){
-              try{
-                // Muted autoplay browser policy bypass karta hai aur bina tap ke turant chalata hai
-                player.mute();
-                player.playVideo();
-              }catch(e){}
-            },
-            onStateChange: function(e){
-              if(e.data === 1) onPlaying();                    // PLAYING
-              else if(e.data === 0 && started) finishIntro();  // ENDED
-              else if(e.data === 2 && started) { try{ player.playVideo(); }catch(_){} }
-            },
-            onError: function(){ finishIntro(); }
-          }
-        });
-      }catch(e){ finishIntro(); }
-    };
-
-    const s = document.createElement("script");
-    s.src = "https://www.youtube.com/iframe_api";
-    s.onerror = finishIntro;
-    document.head.appendChild(s);
-
-    // Backup safety timer: agar kisi wajah se YouTube API event delay ho tab bhi 10.5 sec baad home page khul jaye
-    fallbackTimer = setTimeout(finishIntro, CCS_INTRO_TIME + 500);
+    endTimer = setTimeout(finishIntro, CCS_INTRO_TIME);
+    document.getElementById("ccSkip")?.addEventListener("click", finishIntro);
   })();
 
   window.addEventListener("load", async ()=>{
     if(!ccsSplashActive && (ccsLibMissing() || !(await ccsReallyOnline()))) ccsShowOffline();
   });
 
-  /* ================= SNOWFALL (sirf header) ================= */
+  /* ================= REAL SNOWFALL (sirf header) =================
+     - 3 depth: door ke chhote/dheere, paas ke bade/tez
+     - soft round flakes + paas ke kuch crystal flakes (6 arms)
+     - hawa (wind) lehron mein chalti hai, har flake apni tarah jhoomta hai */
   (function(){
     const header = document.getElementById("mainHeader");
     const cv = document.getElementById("ccSnow");
@@ -866,30 +1110,72 @@
     const ctx = cv.getContext("2d");
     let W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
     let flakes = [];
-    const COUNT = 55;
+
+    function mkSprite(type){
+      const S = 64, c = document.createElement("canvas");
+      c.width = c.height = S;
+      const g = c.getContext("2d"), m = S / 2;
+      if(type === "soft"){
+        const gr = g.createRadialGradient(m, m, 0, m, m, m);
+        gr.addColorStop(0, "rgba(255,255,255,1)");
+        gr.addColorStop(.35, "rgba(255,255,255,.85)");
+        gr.addColorStop(.7, "rgba(255,255,255,.25)");
+        gr.addColorStop(1, "rgba(255,255,255,0)");
+        g.fillStyle = gr;
+        g.fillRect(0, 0, S, S);
+      }else{
+        g.translate(m, m);
+        g.strokeStyle = "rgba(255,255,255,.96)";
+        g.lineCap = "round";
+        g.lineWidth = 3.4;
+        g.shadowColor = "rgba(255,255,255,.9)";
+        g.shadowBlur = 6;
+        for(let i = 0; i < 6; i++){
+          g.save();
+          g.rotate(i * Math.PI / 3);
+          g.beginPath();
+          g.moveTo(0, 0); g.lineTo(0, -25);
+          g.moveTo(0, -15); g.lineTo(-7, -22);
+          g.moveTo(0, -15); g.lineTo(7, -22);
+          g.stroke();
+          g.restore();
+        }
+      }
+      return c;
+    }
+    const SOFT = mkSprite("soft"), CRYSTAL = mkSprite("crystal");
+
+    function mk(initial){
+      const z = Math.pow(Math.random(), 1.4);           // 0 = door, 1 = paas
+      const crystal = z > .72 && Math.random() < .22;
+      return {
+        x: Math.random() * W,
+        y: initial ? Math.random() * H : -20 - Math.random() * 30,
+        z: z,
+        crystal: crystal,
+        d: crystal ? 15 + z * 10 : (2.6 + z * 9) * 1.7,  // diameter (px)
+        sp: 26 + z * 92,                                 // girne ki raftar (px/sec)
+        sw: 9 + z * 22,                                  // jhoomne ka zor
+        fq: .7 + Math.random() * 1.3,
+        ph: Math.random() * Math.PI * 2,
+        rot: Math.random() * Math.PI * 2,
+        rs: (Math.random() - .5) * 1.6,
+        a: .38 + z * .55
+      };
+    }
 
     function resize(){
       W = header.offsetWidth; H = header.offsetHeight;
       if(!W || !H) return;
       cv.width = Math.round(W * dpr);
       cv.height = Math.round(H * dpr);
-      ctx.setTransform(dpr,0,0,dpr,0,0);
-    }
-
-    function mk(initial){
-      return {
-        x: Math.random() * W,
-        y: initial ? Math.random() * H : -6,
-        r: Math.random() * 2.2 + 0.8,
-        v: Math.random() * 0.7 + 0.35,
-        d: Math.random() * Math.PI * 2,
-        s: Math.random() * 0.02 + 0.008,
-        a: Math.random() * 0.5 + 0.45
-      };
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const want = Math.max(60, Math.min(120, Math.round(W / 3.6)));
+      while(flakes.length < want) flakes.push(mk(true));
+      flakes.length = want;
     }
 
     resize();
-    for(let i = 0; i < COUNT; i++) flakes.push(mk(true));
 
     if("ResizeObserver" in window){
       new ResizeObserver(resize).observe(header);
@@ -897,24 +1183,37 @@
       window.addEventListener("resize", resize);
     }
 
-    function frame(){
+    let last = performance.now();
+    function frame(now){
+      const dt = Math.min(.05, (now - last) / 1000);
+      last = now;
       if(!document.hidden && W && H){
         ctx.clearRect(0, 0, W, H);
+        // hawa: dheemi lehar + kabhi kabhi jhonka
+        const wind = Math.sin(now * .00032) * .8 + Math.sin(now * .0011 + 1.3) * .35;
+
         for(const f of flakes){
-          f.d += f.s;
-          f.y += f.v;
-          f.x += Math.sin(f.d) * 0.5;
-          if(f.y > H + 6){ Object.assign(f, mk(false)); }
-          if(f.x > W + 6) f.x = -6;
-          if(f.x < -6) f.x = W + 6;
-          ctx.beginPath();
-          ctx.fillStyle = "rgba(255,255,255," + f.a + ")";
-          ctx.shadowColor = "rgba(255,255,255,.8)";
-          ctx.shadowBlur = 4;
-          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-          ctx.fill();
+          f.ph += f.fq * dt;
+          f.y += f.sp * dt;
+          f.x += (wind * (.35 + f.z) * 38 + Math.sin(f.ph) * f.sw) * dt;
+          f.rot += f.rs * dt;
+
+          if(f.y > H + f.d){ Object.assign(f, mk(false), {x: Math.random() * W}); }
+          if(f.x > W + f.d) f.x = -f.d;
+          else if(f.x < -f.d) f.x = W + f.d;
+
+          ctx.globalAlpha = f.a;
+          if(f.crystal){
+            ctx.save();
+            ctx.translate(f.x, f.y);
+            ctx.rotate(f.rot);
+            ctx.drawImage(CRYSTAL, -f.d / 2, -f.d / 2, f.d, f.d);
+            ctx.restore();
+          }else{
+            ctx.drawImage(SOFT, f.x - f.d / 2, f.y - f.d / 2, f.d, f.d);
+          }
         }
-        ctx.shadowBlur = 0;
+        ctx.globalAlpha = 1;
       }
       requestAnimationFrame(frame);
     }
@@ -982,6 +1281,152 @@
   document.getElementById("ccInstClose")?.addEventListener("click", ()=>ccHideInstall(true));
 
   if(ccIsIOS && !ccIsStandalone()) ccWhenReady(ccShowInstall);
+
+  /* ================= WHATSAPP CHAT WIDGET =================
+     - splash ke baad side se slide hota hai
+     - tease bubble: typing dots -> message (kuch kuch der baad)
+     - tap karne par chat panel khulta hai, messages aate hain, quick-reply buttons
+     - cart mein items hon to "Mera cart bhejein" se order seedha WhatsApp par jata hai */
+  (function(){
+    const fab = document.getElementById("cwFab");
+    const tease = document.getElementById("cwTease");
+    const panel = document.getElementById("cwPanel");
+    const body = document.getElementById("cwBody");
+    const chips = document.getElementById("cwChips");
+    if(!fab || !tease || !panel || !body || !chips) return;
+
+    const TEASES = [
+      "Assalamualaikum! 👋 Order karna hai?",
+      "Cake ya pastry chahiye? Hum se WhatsApp par baat karein 🎂",
+      "Dine-in table book karni hai? Message karein 🍽️"
+    ];
+    let teaseI = 0, teaseCount = 0, teaseTimers = [], chatTimers = [], isOpen = false;
+
+    function cart(){
+      try{ return JSON.parse(localStorage.getItem("cart")) || []; }catch(e){ return []; }
+    }
+    function cartText(){
+      const c = cart();
+      if(!c.length) return "";
+      const num = v => parseFloat(String(v).replace(/[^\d.]/g,"")) || 0;
+      let total = 0;
+      const lines = c.map(p=>{
+        const q = parseInt(p.qty) || 1;
+        const line = num(p.price) * q;
+        total += line;
+        return "• " + (p.title || "Item") + " x" + q + " - ₹" + line.toLocaleString("en-IN");
+      });
+      return "Assalamualaikum! Main yeh order karna chahta/chahti hoon:\n" + lines.join("\n") + "\n\nTotal: ₹" + total.toLocaleString("en-IN");
+    }
+
+    function openWA(text){
+      if(!CCS_WA_NUMBER || /x/i.test(CCS_WA_NUMBER)){
+        try{ showTopAlert("error","WhatsApp","WhatsApp number abhi set nahi hai."); }catch(e){}
+        return;
+      }
+      const url = "https://wa.me/" + CCS_WA_NUMBER + "?text=" + encodeURIComponent(text || "Assalamualaikum! City Choice Bakers se baat karni hai.");
+      window.open(url, "_blank", "noopener");
+    }
+
+    function clearTimers(arr){ arr.forEach(clearTimeout); arr.length = 0; }
+    function later(arr, fn, ms){ arr.push(setTimeout(fn, ms)); }
+
+    /* ---- tease bubble ---- */
+    function showTease(){
+      if(isOpen || teaseCount >= 6 || document.hidden) { scheduleTease(14000); return; }
+      teaseCount++;
+      tease.innerHTML = '<span class="cw-dots"><i></i><i></i><i></i></span>';
+      tease.classList.add("show");
+      later(teaseTimers, ()=>{ tease.textContent = TEASES[teaseI++ % TEASES.length]; }, 1400);
+      later(teaseTimers, ()=>{ tease.classList.remove("show"); }, 6200);
+      scheduleTease(15000);
+    }
+    function scheduleTease(ms){ later(teaseTimers, showTease, ms); }
+
+    /* ---- chat panel ---- */
+    function addTyping(){
+      const t = document.createElement("div");
+      t.className = "cw-typing";
+      t.innerHTML = '<span class="cw-dots"><i></i><i></i><i></i></span>';
+      body.appendChild(t);
+      body.scrollTop = body.scrollHeight;
+      return t;
+    }
+    function addMsg(html){
+      const m = document.createElement("div");
+      m.className = "cw-msg";
+      const d = new Date();
+      const hh = d.getHours() % 12 || 12, mm = String(d.getMinutes()).padStart(2,"0");
+      m.innerHTML = html + "<time>" + hh + ":" + mm + " " + (d.getHours() >= 12 ? "pm" : "am") + "</time>";
+      body.appendChild(m);
+      body.scrollTop = body.scrollHeight;
+    }
+    function say(html, wait, after){
+      const t = addTyping();
+      later(chatTimers, ()=>{ t.remove(); addMsg(html); }, wait);
+      return wait + (after || 350);
+    }
+
+    function addChips(){
+      chips.innerHTML = "";
+      const c = cart();
+      const list = [];
+      if(c.length) list.push(["🛒 Mera cart bhejein", cartText()]);
+      list.push(
+        ["🎂 Cake order", "Assalamualaikum! Mujhe cake order karna hai."],
+        ["🥐 Pastry / Bakery", "Assalamualaikum! Pastry aur bakery items ke baare mein poochna hai."],
+        ["🍽️ Dine-in booking", "Assalamualaikum! Dine-in ke liye table book karni hai."],
+        ["🚚 Delivery info", "Assalamualaikum! Delivery ke baare mein maloomat chahiye."]
+      );
+      list.forEach((it, i)=>{
+        const b = document.createElement("button");
+        b.type = "button";
+        b.textContent = it[0];
+        b.style.animationDelay = (i * 0.09) + "s";
+        b.addEventListener("click", ()=>openWA(it[1]));
+        chips.appendChild(b);
+      });
+    }
+
+    function openPanel(){
+      if(isOpen) return;
+      isOpen = true;
+      clearTimers(teaseTimers);
+      tease.classList.remove("show");
+      fab.classList.add("opened");
+      panel.classList.add("open");
+      body.innerHTML = "";
+      chips.innerHTML = "";
+
+      let t = 500;
+      t += say("Assalamualaikum! 👋 <b>City Choice Bakers</b> mein khush aamdeed.", 900);
+      const n = cart().length;
+      const second = n
+        ? "Aap ke cart mein <b>" + n + (n === 1 ? " item" : " items") + "</b> hain. Order seedha WhatsApp par bhej dein? 🛒"
+        : "Cake, pastry ya dine-in. Kis cheez mein madad chahiye? 🎂";
+      later(chatTimers, ()=>{ say(second, 1000); }, t);
+      later(chatTimers, addChips, t + 1000 + 450);
+    }
+
+    function closePanel(){
+      isOpen = false;
+      clearTimers(chatTimers);
+      panel.classList.remove("open");
+      scheduleTease(20000);
+    }
+
+    fab.addEventListener("click", ()=>{ isOpen ? closePanel() : openPanel(); });
+    tease.addEventListener("click", openPanel);
+    tease.addEventListener("keydown", e=>{ if(e.key === "Enter" || e.key === " ") openPanel(); });
+    document.getElementById("cwClose")?.addEventListener("click", closePanel);
+    document.getElementById("cwGo")?.addEventListener("click", ()=>openWA(cartText()));
+
+    // splash/offline khatam ho to side se slide karke aaye
+    ccWhenReady(()=>{
+      fab.classList.add("show");
+      scheduleTease(2800);
+    });
+  })();
 
   /* ================= CART: trolley search bar ke andar -> products bag me ================= */
   const CL_TROLLEY = '<svg viewBox="0 0 48 40" fill="none" stroke="#d10012" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
